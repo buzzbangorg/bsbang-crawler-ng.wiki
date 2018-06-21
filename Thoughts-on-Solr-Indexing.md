@@ -84,4 +84,24 @@ Before we proceed, let me give a sample of what our data looks like -
    }
 }
 ```
-Let us break this nested JSON-LD in parts - 
+Let us break this nested JSON-LD in parts -
+The first level of this tree has the foloowing keys - 
+```
+"@context"
+"@type"
+"identifier"
+"dateModified"
+"dateCreated"
+"isPartOf"
+"datasetPartOf"
+"mainEntity"
+```
+The @type specifications says that ths level is a type of DataRecord. Thus, it follows the schemas defined here - http://bioschemas.org/types/DataRecord/specification/ . Everything goes well except - 
+> There is no schema key - "datasetPartOf". What is the reason? For now, let's ignore this specification.
+
+Next, the second level in this nested tree is created by "isPartOf" and "mainEntity".
+
+1. "isPartOf" has the "@type" specified as "Dataset" that takes us to this - http://bioschemas.org/specifications/Dataset/specification/ schema. In our example, "isPartOf" has only an identifier - @id and no other specifications from "Dataset".
+
+2. "mainEntity" has the "@type" specified as "BioChemEntity" and "Sample". These two types redirects us to - http://bioschemas.org/types/BioChemEntity/specification/ and http://bioschemas.org/specifications/Sample/specification/ schema respectively. Further specifications in the "mainEntity" (including "dataset", "name", "url", "identifiers", "additionalProperty") comes from these two schemas that we pointed out previously. Precisely, "name", "url", "additionalProperty" comes from "BioChemEnntity" schema and "dataset", "name", "url", "additionalProperty" comes from the "sample" schema. Here we notice that "BioChemEntity" and "Sample" has similarity in schema(except "dataset" which is in "sample" but not in "BioChemEntity"). The next question is - 
+> "identifiers" is not present in either of the schemas ("BioChemEntity" or "sample"). Both of them specify "identifier". Should this be considered as a spelling mistake, or there is a particular reason for this?
