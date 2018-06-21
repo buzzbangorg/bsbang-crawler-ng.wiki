@@ -85,7 +85,7 @@ Before we proceed, let me give a sample of what our data looks like -
 }
 ```
 Let us break this nested JSON-LD in parts -
-The first level of this tree has the foloowing keys - 
+The first level of this tree has the following keys - 
 ```
 "@context"
 "@type"
@@ -96,8 +96,8 @@ The first level of this tree has the foloowing keys -
 "datasetPartOf"
 "mainEntity"
 ```
-The @type specifications says that ths level is a type of DataRecord. Thus, it follows the schemas defined here - http://bioschemas.org/types/DataRecord/specification/ . Everything goes well except - 
-> There is no schema key - "datasetPartOf". What is the reason? For now, let's ignore this specification.
+The @type specification says that this level is a type of DataRecord. Thus, it follows the schemas defined here - http://bioschemas.org/types/DataRecord/specification/ . Everything goes well except - 
+> The schema does not define the key - "datasetPartOf". What is the reason? For now, let's ignore this specification.
 
 Next, the second level in this nested tree is created by "isPartOf" and "mainEntity".
 
@@ -109,6 +109,8 @@ Next, the second level in this nested tree is created by "isPartOf" and "mainEnt
 Next level is - "mainEntity" > "additionalProperty" which has the "@type" - "PropertyValue". Schema.org has defined the schema for "PropertyValue" - https://schema.org/PropertyValue.
 
 **Coming back to the Indexing approach**
-We have seen that the JSON-LD we downloaded encompasses schemas from "DataRecord", "BioChemEntity", "Sample", "PropertyValue" and "CategoryCode". Every type has a different schema defined and some of them have multiple values ( eg. "additionalProperty").
+We have seen that the JSON-LD we downloaded encompasses schemas from "DataRecord", "BioChemEntity", "Sample", "PropertyValue", "Dataset" and "CategoryCode". Every type has a different schema defined and some of them have multiple values ( eg. "additionalProperty").
 Approach 1 - We can make separate Solr cores for each @type, segregate the JSON-LD and put data in multiple cores respectively. They can be linked to each other with a common index. This would, however, mean that we have to search for a query in multiple cores.
-Approach 2: We can make searate cores only for "@type" that has multiple values (eg. "additionalProperty"). 
+Approach 2: We can make separate cores only for "@type" that has multiple values (eg. "additionalProperty"). 
+
+PS: I guess we can modify this approach to make a general schema for our Solr core. 
