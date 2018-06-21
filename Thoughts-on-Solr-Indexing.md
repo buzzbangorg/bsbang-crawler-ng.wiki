@@ -2,7 +2,7 @@ I have got the JSON-LDs in the MongoDB and the next step is to push them to Solr
 
 Before we proceed, let me give a sample of what our data looks like - 
 
-`{
+```{
    "@context":"http://schema.org",
    "@type":"DataRecord",
    "identifier":"biosamples:SAMEA103996091",
@@ -81,6 +81,6 @@ Before we proceed, let me give a sample of what our data looks like -
          }
       ]
    }
-}`
+}```
 
 Let us break this nested JSON-LD in parts - 
