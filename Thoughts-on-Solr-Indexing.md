@@ -98,6 +98,7 @@ The first level of this tree has the following keys -
 ```
 The @type specification says that this level is a type of DataRecord. Thus, it follows the schemas defined here - http://bioschemas.org/types/DataRecord/specification/ . Everything goes well except - 
 > The schema does not define the key - "datasetPartOf". What is the reason? For now, let's ignore this specification.
+>> Yeah, this is because the spec and what people are actually marking up are not in perfect alignment.  In this case, I think we are justified in ignoring the extra field for now.  In other cases, we may want to process markup that is not strictly to spec, as part of dealing with the messiness of the web (justincc).
 
 Next, the second level in this nested tree is created by "isPartOf" and "mainEntity".
 
