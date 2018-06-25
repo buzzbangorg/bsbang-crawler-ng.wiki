@@ -116,3 +116,5 @@ Approach 1 - We can make separate Solr cores for each @type, segregate the JSON-
 Approach 2: We can make separate cores only for "@type" that has multiple values (eg. "additionalProperty"). 
 
 PS: I guess we can modify this approach to make a general schema for our Solr core. 
+
+> I would say that it would be better to have everything in one core, so that search ranking is consistent (otherwise different cores will give incomparable weights to their search results?).  Of course, actually giving weight to different fields (e.g. so that results that match an identifier show up before those which just match a string in a PropertyValue) is a question we have yet to consider.
