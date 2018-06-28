@@ -108,4 +108,19 @@ The problem thus remains the same -
 [1] - https://github.com/buzzbangorg/bsbang-crawler-ng/wiki/Thoughts-on-Solr-Indexing  
 [2] - http://bioschemas.org/specifications/  
 [3] - https://lucene.apache.org/solr/guide/7_0/schemaless-mode.html  
-[4] - https://www.slideshare.net/anshumg/working-with-deeply-nested-documents-in-apache-solr  
+[4] - https://www.slideshare.net/anshumg/working-with-deeply-nested-documents-in-apache-solr
+
+# Response by justincc
+Yeah, you're coming up to the really hard part of the Bioschemas search problem - how do we do search over the markup and get relevant results?  And honestly, it's not a problem that I've spent much time thinking about.  I really don't expect you to solve it in the GSoC timeframe - it's the kind of problem people spend years thinking about.
+
+My hope was that we could start with a naive approach which would yield results that were good enough.  Initially, I thought that perhaps we could flatten the entire JSON-LD structure before inserting it as a single document in Solr (as per slide 8 in [4]).  Then give some fields greater weight that are more likely to be relevant in search results, such as name and description.
+
+But as you've seen, this has various problems.  For instance, how do you distinguish which name field is the most important in a flattened document?  For example, name fields in the DataRecord, the BioChemEntity and the PropertyValue in a single structure.  And not all structures are the same - the Biosamples example in [1] has DataRecord as the top field, but other pages may simply have a bare BioChemEntity.
+
+I think here, one might inspect the JSON-LD and somehow prioritize name fields that were in a BioChemEntity structure no matter where they were in the hierarchy (but not too deep).  Of course, that might not be what the user wants, maybe they're really looking for dataset entries with that string (e.g. searching for "dataset xxxx").  This is another hard problem - one might need to compromise on the user interface by not having a simple search box, but rather forcing the user to choose a facet (are you looking for datasets, genes, events, etc?).
+
+I like the nesting stuff in [4], though, and if it makes sense to pursue it then please do.  You will start to see fields that are in schema.org and not in Bioschemas, like PropertyValue.  I think the only thing to do is to add these on a case by case basis.
+
+Eventually, one probably does want to search this stuff as part of a graph - if a user finds a BioSamples entity then we want to link back to the DataSet it comes from (though admittedly for biosamples, it's just one big dataset).  In a sense, the website themselves are already giving us this graph - BioSamples will (hopefully!) have only one DataSet embedded somewhere and we can retrieve this by looking for Datasets with the @id "https://www.ebi.ac.uk/biosamples/samples" in MongoDB.  This might remove the need for an explicit graph, such as something in Neo4J - don't know yet.
+
+I'm not sure that helps or answers your question!  Please keep asking stuff.  I guess what I'm saying is that it's worth investigating interesting things like Solr nested documents but in the GSoC timeframe it's fine to have something messy and not particularly accurate, like a completely collapsed Document, just for Biosamples if necessary.  However, there's still a question as to whether even that is sufficient for returning minimally useful search results, particularly when one does go beyond a single website.
