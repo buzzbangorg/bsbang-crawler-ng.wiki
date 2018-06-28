@@ -1,5 +1,5 @@
-The JSON-LD that we have to index is a nested document as we have seen in [1]. Nested trees have features like -
-**Point A.** The tree can go very deep with new "@type"s being introduced at various depths
+The JSON-LD that we have to index is a nested document as we have seen in [1]. Nested trees have features like - \n
+**Point A.** The tree can go very deep with new "@type"s being introduced at various depths \n
 **Point B.** The tree node can have indefinite no. of parallel child nodes.(eg. multiple properties in additionProperty @type)
 The example I gave earlier [1] shows this. The tree is 5 level deep with the leaf(last node) being @type:"CategoryCode" (Point A) and had multiple child nodes for - "mainEntity" > "additionalProperty".
 
