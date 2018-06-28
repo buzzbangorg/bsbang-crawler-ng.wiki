@@ -125,7 +125,9 @@ But as you've seen, this has various problems.  For instance, how do you disting
 
 I think here, one might inspect the JSON-LD and somehow prioritize name fields that were in a BioChemEntity structure no matter where they were in the hierarchy (but not too deep).  Of course, that might not be what the user wants, maybe they're really looking for dataset entries with that string (e.g. searching for "dataset xxxx").  This is another hard problem - one might need to compromise on the user interface by not having a simple search box, but rather forcing the user to choose a facet (are you looking for datasets, genes, events, etc?).
 
-I like the nesting stuff in [4], though, and if it makes sense to pursue it then please do.  You will start to see fields that are in schema.org and not in Bioschemas, like PropertyValue.  I think the only thing to do is to add these on a case by case basis.
+I like the nesting stuff in [4], though, and if it makes sense to pursue it then please do.  You may also want to check out the [Solr graph query parser](https://lucene.apache.org/solr/guide/6_6/other-parsers.html#OtherParsers-GraphQueryParser) which looks like a different take on the same idea.
+
+For fields that are in schema.org and not in Bioschemas, like PropertyValue I think the only thing to do is to add these on a case by case basis.
 
 Eventually, one probably does want to search this stuff as part of a graph - if a user finds a BioSamples entity then we want to link back to the DataSet it comes from (though admittedly for biosamples, it's just one big dataset).  In a sense, the website themselves are already giving us this graph - BioSamples will (hopefully!) have only one DataSet embedded somewhere and we can retrieve this by looking for Datasets with the @id "https://www.ebi.ac.uk/biosamples/samples" in MongoDB.  This might remove the need for an explicit graph, such as something in Neo4J - don't know yet.
 
