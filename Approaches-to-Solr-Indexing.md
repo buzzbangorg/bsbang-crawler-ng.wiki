@@ -10,8 +10,12 @@ In Solr, we have to index one JSON-LD document. The possible approach I thought 
 > Yeah, I'm not a fan of this approach because one will need to keep adding cores.  I feel this can be done within one core with faceting or nested documents, but I can't tell you yet how to do that! (justincc)
   
 2. The second approach that I thought was, flattening the JSON-LD that we are operating on. But again, for deeply nested JSON-LDs, flattening the nested documents will be a challenge because we do not know how many parallel child nodes a particular node has (Point B), i.e., we do not know how many columns will be there in our table.  
+
+> Yeah, this is going to be difficult.  I feel that flattening itself is okay at this point, but as below, there is the problem of deciding which of those fields is the most important.
   
-3. The next approach that I thought of was going schemaless [3] in Solr, i.e., starting the Solr with no schema and creating Solr fields on the go as new data fields are observed in the JSON-LD documents. This would again pose us with challenge explained in above point and may introduce too many columns dynamically.  
+3. The next approach that I thought of was going schemaless [3] in Solr, i.e., starting the Solr with no schema and creating Solr fields on the go as new data fields are observed in the JSON-LD documents. This would again pose us with challenge explained in above point and may introduce too many columns dynamically.
+
+> It might be possible if the JSON-LD in MongoDB is completely normalized and we ignore any fields we don't recognize as being part of that type.  But I'm not sure this helps with the general problem of deciding which fields are relevant the user's request.  
   
 4. This is so far the best approach I could think of (and this is what I am working on currently) - Create a nested schema in Solr for handling nested JSON-LDs [4]. This will handle Point A and Point B.  
   
