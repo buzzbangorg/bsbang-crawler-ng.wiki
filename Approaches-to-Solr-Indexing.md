@@ -1,5 +1,6 @@
-The JSON-LD that we have to index is a nested document as we have seen in [1]. Nested trees have features like -  **Point A.** The tree can go very deep with new "@type"s being introduced at various depths  
-**Point B.** The tree node can have indefinite no. of parallel child nodes.(eg. multiple properties in additionProperty @type)  
+The JSON-LD that we have to index is a nested document as we have seen in [1]. Nested trees have features like-  
+**Point A.** The tree can go very deep with new "@type"s being introduced at various depths.  
+**Point B.** The tree node can have indefinite no. of parallel child nodes.(eg. multiple properties in additionProperty @type).  
 The example I gave earlier [1] shows this. The tree is 5 level deep with the leaf(last node) being @type:"CategoryCode" (Point A) and had multiple child nodes for - "mainEntity" > "additionalProperty".  
   
 In Solr, we have to index one JSON-LD document. The possible approach I thought initially was-  
@@ -104,7 +105,7 @@ Say we need to index a biosample (following SCHEMA 1) in a Solr core (built upon
 The problem thus remains the same -  
 > How do we create a schema for Solr that can store deeply nested documents _with variable and so many @types child nodes_?  
 
-[1] - https://github.com/buzzbangorg/bsbang-crawler-ng/wiki/Thoughts-on-Solr-Indexing
-[2] - http://bioschemas.org/specifications/
-[3] - https://lucene.apache.org/solr/guide/7_0/schemaless-mode.html
-[4] - https://www.slideshare.net/anshumg/working-with-deeply-nested-documents-in-apache-solr
+[1] - https://github.com/buzzbangorg/bsbang-crawler-ng/wiki/Thoughts-on-Solr-Indexing  
+[2] - http://bioschemas.org/specifications/  
+[3] - https://lucene.apache.org/solr/guide/7_0/schemaless-mode.html  
+[4] - https://www.slideshare.net/anshumg/working-with-deeply-nested-documents-in-apache-solr  
